@@ -1,4 +1,107 @@
 @import "tailwindcss";
+/* ------------------------------
+   Noto Sans Custom Fonts
+-------------------------------- */
+@font-face {
+  font-family: 'NotoSans-Black';
+  src: url('/fonts/NotoSans/NotoSans-Black.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSans-Bold';
+  src: url('/fonts/NotoSans/NotoSans-Bold.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSans-Medium';
+  src: url('/fonts/NotoSans/NotoSans-Medium.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSans-Light';
+  src: url('/fonts/NotoSans/NotoSans-Light.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSans-DemiLight';
+  src: url('/fonts/NotoSans/NotoSans-DemiLight.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-DemiLight.woff') format('woff');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSans-Regular';
+  src: url('/fonts/NotoSans/NotoSans-Regular.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NotoSans-Thin';
+  src: url('/fonts/NotoSans/NotoSans-Thin.woff2') format('woff2'),
+       url('/fonts/NotoSans/NotoSans-Thin.woff') format('woff');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+/* 이메일 영역 폰트 */
+.email-noto-black {font-family: 'NotoSans-Black', sans-serif;}
+.email-noto-bold {font-family: 'NotoSans-Bold', sans-serif;}
+.email-noto-medium {font-family: 'NotoSans-Medium', sans-serif;}
+.email-noto-regular {font-family: 'NotoSans-Regular', sans-serif;}
+.email-noto-demilight {font-family: 'NotoSans-DemiLight', sans-serif;}
+.email-noto-light {font-family: 'NotoSans-Light', sans-serif;}
+.email-noto-thin {font-family: 'NotoSans-Thin', sans-serif;}
+.email-bloodpledge {font-family: 'BloodPledge', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;}
+
+/* Header :: BI + 네비게이션 menu */
+.logo-bloodpledge {font-family: 'BloodPledge', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;}
+.logo-noto-black {font-family: 'NotoSans-Black', sans-serif;}
+.logo-noto-bold {font-family: 'NotoSans-Bold', sans-serif;}
+
+.nav-noto-black {font-family: 'NotoSans-Black', sans-serif;}
+.nav-noto-bold {font-family: 'NotoSans-Bold', sans-serif;}
+.nav-noto-medium {font-family: 'NotoSans-Medium', sans-serif;}
+.nav-noto-regular {font-family: 'NotoSans-Regular', sans-serif;}
+.nav-noto-demilight {font-family: 'NotoSans-DemiLight', sans-serif;}
+.nav-noto-light {font-family: 'NotoSans-Light', sans-serif;}
+.nav-noto-thin {font-family: 'NotoSans-Thin', sans-serif;}
+
+/* BloodPledge 웹폰트 등록 */
+@font-face {
+  font-family: 'BloodPledge';
+  src: url('/fonts/BloodPledge/BloodPledge.woff2') format('woff2'),
+       url('/fonts/BloodPledge/BloodPledge.woff') format('woff'),
+       url('/fonts/BloodPledge/BloodPledge.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BloodPledge-Light';
+  src: url('/fonts/BloodPledge/BloodPledge-Light.woff2') format('woff2'),
+       url('/fonts/BloodPledge/BloodPledge-Light.woff') format('woff'),
+       url('/fonts/BloodPledge/BloodPledge-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 
 /* 기본 컬러/폰트 설정 */
 :root {
@@ -42,4 +145,212 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* 스크롤바 숨김 유틸리티 */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE, Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari */
+}
+
+/* Line clamp 유틸리티 */
+.line-clamp-\[8\] {
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-\[12\] {
+  display: -webkit-box;
+  -webkit-line-clamp: 12;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 중간 점 말줄임표 스타일 */
+.ellipsis-middle::after {
+  content: '⋯';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding-left: 8px;
+  background: linear-gradient(to left, #f9fafb 70%, transparent);
+  color: #6b7280;
+}
+/* 세로가 낮은 노트북 환경에서 clamp 라인 줄이기 */
+@media (max-height: 800px) {
+  .clamp-tight { -webkit-line-clamp: 8 !important; }
+}
+@media (max-height: 700px) {
+  .clamp-tight { -webkit-line-clamp: 6 !important; }
+}
+
+/* 우측 텍스트 line-clamp - 기기별 */
+.right-text-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 20; /* 기본값 (대형 모니터) */
+}
+
+/* 아이패드 가로 (1024px ~ 1199px) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .right-text-clamp {
+    -webkit-line-clamp: 12;
+  }
+}
+
+/* 아이패드 세로 (768px ~ 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .right-text-clamp {
+    -webkit-line-clamp: 100%;
+  }
+}
+
+/* 노트북 (1200px ~ 1535px) */
+@media (min-width: 1200px) and (max-width: 1535px) {
+  .right-text-clamp {
+    -webkit-line-clamp: 14;
+  }
+}
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 14;
+  }
+}
+
+/* 좌측 텍스트 line-clamp - 기기별 */
+.left-text-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 18;
+  line-height: 1.625;
+  position: relative;
+}
+
+
+
+/* 아이패드 가로 (1024px ~ 1199px) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* 아이패드 세로 (768px ~ 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 16;
+  }
+}
+
+/* 노트북 (1200px ~ 1535px) */
+@media (min-width: 1200px) and (max-width: 1535px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 70%;
+  }
+}
+
+/* 툴 리스트 3줄 제한 */
+.tool-list-container {
+  position: relative;
+}
+
+/* 아이패드 이하 (1199px 이하) */
+@media (max-width: 1199px) {
+  .tool-list-container {
+    max-height: calc(42px * 3);
+    overflow: hidden;
+  }
+  
+  .tool-list-container::after {
+    content: '⋯';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding-left: 24px;
+    background: linear-gradient(to right, transparent, #f9fafb 50%);
+    color: #9ca3af;
+    font-size: 1.5rem;
+    line-height: 42px;
+  }
+}
+
+/* 모바일 - 배지 크기가 작아서 높이 조절 */
+@media (max-width: 767px) {
+  .tool-list-container {
+    max-height: calc(36px * 3);
+  }
+  
+  .tool-list-container::after {
+    line-height: 36px;
+  }
+}
+
+/* 대형 모니터에서 좌측 텍스트 영역 자연스러운 높이 */
+@media (min-width: 1900px) {
+  .left-text-container {
+    flex: none;
+  }
+}
+
+/* 대형 모니터에서 하단 이미지 */
+@media (min-width: 1900px) {
+  .about-bottom-image {
+    max-height: 40vh;  /* 화면 40%까지 */
+    object-fit: cover;
+  }
+}
+
+/* 대형 모니터에서 타이틀과 본문 간격 */
+@media (min-width: 1900px) {
+  .about-content-area {
+    padding-top: 80px;
+  }
+}
+
+/* 대형 모니터에서 타이틀 크기 */
+@media (min-width: 1900px) {
+  .about-title {
+    font-size: clamp(80px, 18vw, 350px) !important;
+  }
+}
+
+/* 파이프라인 텍스트 등장 애니메이션 */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: slideInLeft 1.2s ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 1.8s ease-out forwards;
+  animation-delay: 0.15s;
+  opacity: 0;
 }
