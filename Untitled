@@ -1,0 +1,15 @@
+<span
+  className={`md:hidden inline-block relative transition-opacity duration-200 ${
+    activeSection === item.id ? "opacity-100" : "opacity-60"
+  }`}
+>
+  {item.shortLabel}
+  <span 
+    className={`absolute left-0 bottom-0 h-[1.5px] bg-gray-300 transition-all duration-300 origin-left ${
+      activeSection === item.id
+        ? 'w-full'
+        : 'w-0 group-hover:w-full'
+    }`}
+    style={{ transform: activeSection === item.id ? 'scaleX(1)' : 'scaleX(0)' }}
+  />
+</span>
