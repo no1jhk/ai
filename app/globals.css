@@ -207,7 +207,7 @@ a {
 /* 아이패드 세로 (768px ~ 1023px) */
 @media (min-width: 768px) and (max-width: 1023px) {
   .right-text-clamp {
-    -webkit-line-clamp: 100%;
+    -webkit-line-clamp: 16;
   }
 }
 
@@ -217,10 +217,24 @@ a {
     -webkit-line-clamp: 14;
   }
 }
-/* 모바일 (767px 이하) */
-@media (max-width: 767px) {
+/* 모바일 소형 (320px ~ 374px) - iPhone SE 등 */
+@media (max-width: 374px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 12;
+  }
+}
+
+/* 모바일 중형 (375px ~ 479px) - iPhone 12/13 등 */
+@media (min-width: 375px) and (max-width: 479px) {
   .left-text-clamp {
     -webkit-line-clamp: 14;
+  }
+}
+
+/* 모바일 대형 (480px ~ 767px) - iPhone Pro Max 등 */
+@media (min-width: 480px) and (max-width: 767px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 16;
   }
 }
 
@@ -234,12 +248,10 @@ a {
   position: relative;
 }
 
-
-
 /* 아이패드 가로 (1024px ~ 1199px) */
 @media (min-width: 1024px) and (max-width: 1199px) {
   .left-text-clamp {
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 10;
   }
 }
 
@@ -253,7 +265,7 @@ a {
 /* 노트북 (1200px ~ 1535px) */
 @media (min-width: 1200px) and (max-width: 1535px) {
   .left-text-clamp {
-    -webkit-line-clamp: 70%;
+    -webkit-line-clamp: 14;
   }
 }
 
@@ -319,6 +331,78 @@ a {
 @media (min-width: 1900px) {
   .about-title {
     font-size: clamp(80px, 18vw, 350px) !important;
+  }
+}
+
+/* 초소형 모바일 (320px 이하) 추가 대응 */
+@media (max-width: 320px) {
+  body {
+    font-size: 14px;
+  }
+
+  .left-text-clamp {
+    -webkit-line-clamp: 10;
+    font-size: 0.875rem;
+  }
+}
+
+/* 세로가 짧은 화면 (랜드스케이프 모바일) */
+@media (max-height: 600px) and (orientation: landscape) {
+  .about-content-area {
+    padding-top: 20px;
+  }
+
+  .left-text-clamp {
+    -webkit-line-clamp: 8;
+  }
+
+  .right-text-clamp {
+    -webkit-line-clamp: 10;
+  }
+}
+
+/* 4K 이상 초대형 모니터 (2560px+) */
+@media (min-width: 2560px) {
+  .left-text-clamp {
+    -webkit-line-clamp: 25;
+  }
+
+  .right-text-clamp {
+    -webkit-line-clamp: 25;
+  }
+}
+
+/* 갤러리 호버 효과 최적화 */
+@media (hover: hover) and (pointer: fine) {
+  /* 데스크탑에서만 호버 효과 활성화 */
+  .gallery-item:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* 터치 디바이스에서는 호버 효과 비활성화 */
+@media (hover: none) {
+  .gallery-item:hover {
+    transform: none;
+  }
+}
+
+/* 작은 높이 화면 최적화 (세로 600px 이하) */
+@media (max-height: 700px) {
+  .about-bottom-image {
+    height: clamp(80px, 12vh, 150px) !important;
+  }
+}
+
+/* 초소형 모바일 추가 최적화 */
+@media (max-width: 360px) {
+  .tool-list-container {
+    max-height: calc(32px * 3);
+  }
+
+  .tool-list-container::after {
+    line-height: 32px;
+    font-size: 1.25rem;
   }
 }
 

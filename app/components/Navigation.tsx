@@ -76,12 +76,13 @@ export default function Navigation() {
           {/* 네비게이션 버튼들 */}
           <div className="flex w-full md:w-auto justify-evenly md:justify-end md:space-x-2">
           {SECTIONS.map((item) => (
+              // 이전 스타일 (주석):
               // <button
               // key={item.id}
               // onClick={() => scrollToSection(item.id)}
               // className="nav-noto-medium text-gray-300 text-lg tracking-wide md:text-base px-2 py-1"
               // >
-              
+
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}

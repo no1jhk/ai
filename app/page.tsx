@@ -39,8 +39,8 @@ export default function Home() {
   // 기존 ref
   const sectionsRef = useRef<SectionsMap>({});
   
-  // Hero 비디오 refs (3개 모두 관리)
-  const heroVideoRefs = useRef<(HTMLVideoElement | null)[]>([null, null, null]);
+  // Hero 비디오 refs (4개 모두 관리)
+  const heroVideoRefs = useRef<(HTMLVideoElement | null)[]>([null, null, null, null]);
 
   // 텍스트 컨테이너 ref
   const leftTextContainerRef = useRef<HTMLDivElement>(null);
@@ -124,19 +124,23 @@ export default function Home() {
     }
   }, []);
 
-  // 툴 리스트 개수 계산
+  // 툴 리스트 개수 계산 - 더 세밀한 브레이크포인트
   useEffect(() => {
     const updateToolCount = () => {
       const width = window.innerWidth;
-      if (width < 768) {
-        setToolVisibleCount(8);
-      } else if (width < 1200) {
-        setToolVisibleCount(10);
+      if (width < 480) {
+        setToolVisibleCount(6); // 작은 모바일
+      } else if (width < 768) {
+        setToolVisibleCount(8); // 모바일
+      } else if (width < 1024) {
+        setToolVisibleCount(10); // 태블릿
+      } else if (width < 1536) {
+        setToolVisibleCount(12); // 노트북
       } else {
-        setToolVisibleCount(14);
+        setToolVisibleCount(14); // 데스크탑/대형 모니터
       }
     };
-    
+
     updateToolCount();
     window.addEventListener('resize', updateToolCount);
     return () => window.removeEventListener('resize', updateToolCount);
@@ -156,7 +160,27 @@ export default function Home() {
     };
   }, [calculateLineClamp]);
 
-  // 스크롤/리사이즈 + 섹션 위치 계산 + 패럴랙스
+  // 섹션 위치 계산 (초기 로드 및 리사이즈 시에만)
+  useEffect(() => {
+    const calculateOffsets = () => {
+      const offsets: { [key: string]: number } = {};
+      Object.entries(sectionsRef.current).forEach(([id, el]) => {
+        if (el) {
+          offsets[id] = el.offsetTop;
+        }
+      });
+      setSectionOffsets(offsets);
+    };
+
+    calculateOffsets();
+    window.addEventListener("resize", calculateOffsets);
+
+    return () => {
+      window.removeEventListener("resize", calculateOffsets);
+    };
+  }, []);
+
+  // 스크롤 + 패럴랙스 + Intersection Observer
   useEffect(() => {
     const handleResize = () => setViewportHeight(window.innerHeight);
 
@@ -168,27 +192,18 @@ export default function Home() {
       // hero 섹션 패럴랙스
       const heroOffset = sectionOffsets.hero ?? 0;
       const heroProgress = (currentScrollY - heroOffset) / vh;
-      
+
       if (heroTitleRef.current) {
         heroTitleRef.current.style.transform = `translateY(${heroProgress * -40}px)`;
       }
       if (heroSubtitleRef.current) {
         heroSubtitleRef.current.style.transform = `translateY(${heroProgress * -20}px)`;
       }
-      // if (heroArrowRef.current) {
-      //   // 모바일에서는 패럴랙스 비활성화 (고정 위치)
-      //   const isMobile = window.innerWidth < 768;
-      //   if (isMobile) {
-      //     heroArrowRef.current.style.transform = `translateX(-50%)`;
-      //   } else {
-      //     heroArrowRef.current.style.transform = `translate(-50%, ${40 + heroProgress * 30}px)`;
-      //   }
-      // }
 
       // about 섹션 패럴랙스
       const aboutOffset = sectionOffsets.about ?? 0;
       const aboutProgress = (currentScrollY - aboutOffset) / vh;
-      
+
       if (aboutTitleRef.current) {
         const isBigScreen = window.innerWidth >= 1600;
         const moveAmount = isBigScreen ? -400 : -150;
@@ -198,7 +213,7 @@ export default function Home() {
       // contact 섹션 패럴랙스
       const contactOffset = sectionOffsets.contact ?? 0;
       const contactProgress = (currentScrollY - contactOffset) / vh;
-      
+
       if (contactPhoneRef.current) {
         contactPhoneRef.current.style.transform = `translateX(${contactProgress * 120}px)`;
       }
@@ -210,7 +225,7 @@ export default function Home() {
     // RAF 기반 스크롤 핸들러
     const handleScroll = () => {
       scrollY.current = window.scrollY;
-      
+
       if (rafId.current) {
         cancelAnimationFrame(rafId.current);
       }
@@ -233,14 +248,11 @@ export default function Home() {
       { threshold: 0 }
     );
 
-    const offsets: { [key: string]: number } = {};
-    Object.entries(sectionsRef.current).forEach(([id, el]) => {
+    Object.values(sectionsRef.current).forEach((el) => {
       if (el) {
         observer.observe(el);
-        offsets[id] = el.offsetTop;
       }
     });
-    setSectionOffsets(offsets);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -314,7 +326,7 @@ export default function Home() {
           }
         }}
       >
-        {/* 3개 비디오 모두 렌더링, opacity로 전환 */}
+        {/* 4개 비디오 모두 렌더링, opacity로 전환 */}
         {HERO_VIDEOS.map((video, index) => (
           <video
             key={video.id}
@@ -358,17 +370,17 @@ export default function Home() {
             <span className="block md:inline">for cinematic visuals</span>
           </p>
           
-            {/* 비디오 플레이리스트 네비게이션 – 텍스트 아래 100px */}
-            <div className="flex mt-[44px] md:hidden" style={{ gap: '12px' }}>
+            {/* 비디오 플레이리스트 네비게이션 – 모바일 */}
+            <div className="flex mt-[44px] md:hidden" style={{ gap: '0' }}>
               {HERO_VIDEOS.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToHeroVideo(index)}
-                  className="transition-all duration-300 "
+                  className="transition-all duration-300"
                   style={{
-                    width: '55px',
+                    width: 'clamp(40px, 12vw, 55px)',
                     height: '3px',
-                    backgroundColor: index === currentHeroVideoIndex ? '#ffffff' : 'rgba(255, 255, 255, 0.5)',
+                    backgroundColor: index === currentHeroVideoIndex ? '#ffffff' : 'rgba(255, 255, 255, 0.2)',
                   }}
                   aria-label={`Play video ${index + 1}`}
                 />
@@ -377,9 +389,9 @@ export default function Home() {
           </div>
 
             {/* 데스크탑용 네비게이션 바 - 화살표 위 40px */}
-            <div 
-              className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-[120px] z-20" 
-              style={{ gap: '12px' }}
+            <div
+              className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-[120px] z-20"
+              style={{ gap: '0' }}
             >
               {HERO_VIDEOS.map((_, index) => (
                 <button
@@ -389,7 +401,7 @@ export default function Home() {
                   style={{
                     width: '55px',
                     height: '3px',
-                    backgroundColor: index === currentHeroVideoIndex ? '#ffffff' : 'rgba(255, 255, 255, 0.5)',
+                    backgroundColor: index === currentHeroVideoIndex ? '#ffffff' : 'rgba(255, 255, 255, 0.2)',
                   }}
                   aria-label={`Play video ${index + 1}`}
                 />
@@ -413,12 +425,12 @@ export default function Home() {
                 className="h-6 w-6 animate-bounce"
               />
             </button>
-            
-        {/* 좌측 화살표 - 모바일 */}
+
+        {/* 좌측 화살표 - 모바일 (주석: 스와이프로 대체) */}
         {/* <button
           onClick={() => goToHeroVideo((currentHeroVideoIndex - 1 + HERO_VIDEOS.length) % HERO_VIDEOS.length)}
           className="flex md:hidden absolute top-1/2 -translate-y-1/2 z-20 transition-opacity duration-300 hover:opacity-100"
-          style={{ 
+          style={{
             left: '0px',
             opacity: 0.4,
             width: '80px',
@@ -469,7 +481,7 @@ export default function Home() {
           />
           {/* 화살표 */}
           <svg
-            className="relative z-10 opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+            className="relative z-10 opacity-30 group-hover:opacity-100 transition-opacity duration-300"
             width="80"
             height="80"
             viewBox="0 0 30 30"
@@ -481,7 +493,7 @@ export default function Home() {
           </svg>
         </button>
 
-        {/* 우측 화살표 - 모바일 */}
+        {/* 우측 화살표 - 모바일 (주석: 스와이프로 대체) */}
         {/* <button
           onClick={() => goToHeroVideo((currentHeroVideoIndex + 1) % HERO_VIDEOS.length)}
           className="flex md:hidden absolute top-1/2 -translate-y-1/2 z-20 transition-opacity duration-300 hover:opacity-100"
@@ -536,7 +548,7 @@ export default function Home() {
 />
           {/* 화살표 */}
           <svg
-            className="relative z-10 opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+            className="relative z-10 opacity-30 group-hover:opacity-100 transition-opacity duration-300"
             width="80"
             height="80"
             viewBox="0 0 30 30"
@@ -586,7 +598,7 @@ export default function Home() {
         }}
         className="relative h-screen overflow-hidden bg-black"
       >
-        <div className="grid h-full w-full grid-cols-2 grid-rows-4 md:grid-cols-4 md:grid-rows-2">
+        <div className="grid h-full w-full grid-cols-2 grid-rows-4 md:grid-cols-4 md:grid-rows-2 gap-0">
           {[
             "/ai_img01.webm",
             "/ai_img02.webm",
@@ -645,8 +657,8 @@ export default function Home() {
               paddingTop: 0,
             }}
           >
-            <span style={{ fontSize: "16.5vw", display: "block", lineHeight: "0.8" }}>How I Work</span>
-            <span style={{ fontSize: "16.5vw", display: "block", lineHeight: "1.0" }}>with AI</span>
+            <span style={{ fontSize: "clamp(52px, 16.5vw, 80px)", display: "block", lineHeight: "0.8" }}>How I Work</span>
+            <span style={{ fontSize: "clamp(52px, 16.5vw, 80px)", display: "block", lineHeight: "1.0" }}>with AI</span>
           </h2>
           
           {/* 데스크탑용 1줄 */}
@@ -667,13 +679,13 @@ export default function Home() {
         </div>
 
         {/* 본문 영역 - 하단 이미지 제외한 남은 공간 */}
-        <div className="flex-1 min-h-0 overflow-hidden mx-auto w-full max-w-[1920px] px-0 md:px-6 lg:px-8 about-content-area">
+        <div className="flex-1 min-h-0 overflow-hidden mx-auto w-full max-w-[1920px] px-4 md:px-6 lg:px-8 about-content-area">
           {/* 모바일: 1컬럼 / 데스크탑: 2컬럼 그리드 */}
           <div className="h-full md:grid md:grid-cols-2 md:gap-8 lg:gap-12">
-            
-            {/* 좌측 컬럼 */}
+
+            {/* 좌측 컬럼 - 모바일/데스크탑 모두 표시 */}
             <div
-              className="hidden md:flex flex-col h-full pb-6 animate-slide-right"
+              className="flex flex-col h-full pb-6 animate-slide-right"
             >
               {/* 텍스트 영역 - 동적 line-clamp */}
               <div 
@@ -697,15 +709,9 @@ export default function Home() {
                 <div className="flex flex-wrap gap-2">
                   {(() => {
                     const allTools = ["ComfyUI", "ChatGPT", "Claude", "Veo3.1", "ImageFX", "NanoBanana2","Kling", "Grok", "Runway", "Hailuo", "Leonardo", "Gemini", "Midjourney", "Higgsfield"];
-                    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-                    const isTablet = typeof window !== 'undefined' && window.innerWidth >= 768 && window.innerWidth < 1200;
-                    
-                    let visibleCount = allTools.length; // 기본: 전체
-                    if (isMobile) visibleCount = 8;
-                    if (isTablet) visibleCount = 10;
-                    
-                    const visibleTools = allTools.slice(0, visibleCount);
-                    const remainingCount = allTools.length - visibleCount;
+
+                    const visibleTools = allTools.slice(0, toolVisibleCount);
+                    const remainingCount = allTools.length - toolVisibleCount;
                     
                     return (
                       <>
@@ -806,12 +812,13 @@ export default function Home() {
               className="will-change-transform"
             >
               <p
-                className="font-black text-center leading-tight md:leading-none text-[32vw] sm:text-[19vw] md:text-[16vw] lg:text-[14vw]"
+                className="font-black text-center leading-tight md:leading-none"
                 style={{
                   fontFamily: "Pretendard, sans-serif",
                   fontWeight: 900,
                   color: "#f5f5f5",
-                  lineHeight: "0.9"
+                  lineHeight: "0.9",
+                  fontSize: "clamp(80px, 32vw, 180px)",
                 }}
               >
                 <span className="block md:inline">010</span>
@@ -831,20 +838,22 @@ export default function Home() {
             rel="noopener noreferrer"
             className="relative z-10 text-center hover:opacity-80 transition-opacity duration-300 will-change-transform"
           >
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex items-center justify-center gap-2 md:gap-3">
               {/* Instagram 아이콘 */}
               <img
                 src="/insta.svg"
                 alt="Instagram"
-                width="64"
-                height="64"
+                className="w-12 h-12 md:w-16 md:h-16"
                 style={{ objectFit: 'contain' }}
               />
 
               {/* Instagram 주소 */}
-              <span 
-                className="text-4xl font-bold md:text-5xl lg:text-6xl"
-                style={{ color: "#542718" }}
+              <span
+                className="font-bold"
+                style={{
+                  color: "#542718",
+                  fontSize: "clamp(1.5rem, 5vw, 3.75rem)"
+                }}
               >
                 no1ai.studio
               </span>
